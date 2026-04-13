@@ -1,0 +1,79 @@
+# ========================================
+# ملف خدمة التشغيل التلقائي للروبوت التعليمي
+# Educational Robot Systemd Service
+# ========================================
+#
+# 📝 هذا الملف يجعل الروبوت يعمل تلقائياً عند تشغيل Raspberry Pi
+#
+# 🔧 خطوات التفعيل:
+# =================
+# 1. انسخ هذا الملف إلى مجلد الخدمات:
+#    sudo cp robot.service /etc/systemd/system/
+#
+# 2. أعد تحميل إعدادات systemd:
+#    sudo systemctl daemon-reload
+#
+# 3. فعّل الخدمة للتشغيل التلقائي:
+#    sudo systemctl enable robot.service
+#
+# 4. شغّل الخدمة الآن (اختياري):
+#    sudo systemctl start robot.service
+#
+# 5. تحقق من حالة الخدمة:
+#    sudo systemctl status robot.service
+#
+# 🛠️ أوامر مفيدة:
+# ===============
+# - إيقاف الخدمة: sudo systemctl stop robot.service
+# - إعادة تشغيل: sudo systemctl restart robot.service
+# - عرض السجلات: journalctl -u robot.service -f
+# - تعطيل التشغيل التلقائي: sudo systemctl disable robot.service
+#
+# ⚠️ ملاحظات مهمة:
+# ================
+# - تأكد من تعديل المسار في start_robot.sh ليتناسب مع موقع مشروعك
+# - تأكد من أن ملف start_robot.sh له صلاحيات تنفيذية:
+#   chmod +x start_robot.sh
+# - تأكد من تثبيت جميع المكتبات قبل التشغيل: npm install
+#
+# ========================================
+
+[Unit]
+Description=Educational Robot - Chatbot for Children
+Documentation=https://github.com/syrian642000h-lgtm/robot_live
+After=network.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+
+# مسار المشروع - عدّله حسب موقع مشروعك
+WorkingDirectory=/home/pi/robot_live
+
+# تشغيل السكريبت
+ExecStart=/home/pi/robot_live/start_robot.sh
+
+# إعادة التشغيل تلقائياً عند الفشل
+Restart=on-failure
+RestartSec=10
+
+# تأخير التشغيل بعد الإقلاع (انتظار الشبكة)
+ExecStartPre=/bin/sleep 5
+
+# متغيرات البيئة
+Environment=NODE_ENV=production
+Environment=DISPLAY=:0
+
+# السجلات
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=robot
+
+# مهلة التشغيل
+TimeoutStartSec=60
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

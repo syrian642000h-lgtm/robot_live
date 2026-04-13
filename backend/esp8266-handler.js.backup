@@ -1,0 +1,164 @@
+/**
+ * ESP8266 Handler
+ * 
+ * هذا الملف يحتوي على الدوال للتواصل مع ESP8266 عبر HTTP
+ * 
+ * الميزات:
+ * - إرسال أمر تشغيل LED (/hello)
+ * - اختبار الاتصال (ping)
+ * - Fire-and-forget pattern لتجنب تأخير الرد الصوتي
+ */
+
+const http = require('http');
+
+// ========== إعدادات ESP8266 ==========
+// يمكن تعديل هذه القيم من خلال متغيرات البيئة في .env
+const ESP8266_IP = process.env.ESP8266_IP || '10.230.137.179';
+const ESP8266_PORT = process.env.ESP8266_PORT || 80;
+const REQUEST_TIMEOUT = 3000; // 3 ثوانٍ
+
+// ========== دوال مساعدة ==========
+
+/**
+ * إرسال طلب HTTP إلى ESP8266
+ * @param {string} path - المسار (مثلاً '/hello' أو '/ping')
+ * @param {number} timeout - Timeout بالمللي ثانية
+ * @returns {Promise<{success: boolean, data?: any, error?: string}>}
+ */
+function sendRequest(path, timeout = REQUEST_TIMEOUT) {
+    return new Promise((resolve) => {
+        const options = {
+            hostname: ESP8266_IP,
+            port: ESP8266_PORT,
+            path: path,
+            method: 'GET',
+            timeout: timeout,
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        };
+
+        const req = http.request(options, (res) => {
+            let data = '';
+
+            res.on('data', (chunk) => {
+                data += chunk;
+            });
+
+            res.on('end', () => {
+                try {
+                    const jsonData = JSON.parse(data);
+                    if (res.statusCode === 200) {
+                        resolve({ success: true, data: jsonData });
+                    } else {
+                        resolve({ success: false, error: `HTTP ${res.statusCode}` });
+                    }
+                } catch (e) {
+                    resolve({ success: false, error: 'Invalid JSON response' });
+                }
+            });
+        });
+
+        req.on('error', (error) => {
+            resolve({ success: false, error: error.message });
+        });
+
+        req.on('timeout', () => {
+            req.destroy();
+            resolve({ success: false, error: 'Request timeout' });
+        });
+
+        req.end();
+    });
+}
+
+// ========== دوال عامة ==========
+
+/**
+ * إرسال أمر hello إلى ESP8266 لتشغيل LED
+ * هذه الدالة تستخدم Fire-and-forget pattern
+ * 
+ * Fire-and-forget: لا ننتظر الرد لتجنب تأخير الرد الصوتي
+ */
+async function sendHelloToESP() {
+    const url = `http://${ESP8266_IP}:${ESP8266_PORT}/hello`;
+    console.log(`📤 [ESP8266] جاري إرسال أمر hello إلى: ${url}`);
+    
+    // استخدام try-catch بدون await (fire-and-forget)
+    sendRequest('/hello')
+        .then(result => {
+            if (result.success) {
+                console.log('✅ [ESP8266] تم تشغيل LED بنجاح:', result.data);
+            } else {
+                console.error('❌ [ESP8266] فشل إرسال أمر hello:', result.error);
+            }
+        })
+        .catch(error => {
+            console.error('❌ [ESP8266] خطأ غير متوقع:', error.message);
+        });
+}
+
+/**
+ * اختبار الاتصال مع ESP8266
+ * @returns {Promise<boolean>} - true إذا كان ESP8266 متصل، false خلاف ذلك
+ */
+async function pingESP() {
+    console.log('📡 [ESP8266] جاري اختبار الاتصال...');
+    
+    const result = await sendRequest('/ping');
+    
+    if (result.success) {
+        console.log('✅ [ESP8266] الاتصال ناجح:', result.data);
+        return true;
+    } else {
+        console.error('❌ [ESP8266] فشل الاتصال:', result.error);
+        return false;
+    }
+}
+
+/**
+ * كشف كلمات التحية في النص
+ * @param {string} text - النص المُراد فحصه
+ * @returns {boolean} - true إذا كان النص يحتوي على كلمة تحية
+ */
+function detectGreeting(text) {
+    if (!text || typeof text !== 'string') {
+        console.warn('⚠️ [ESP8266] detectGreeting: نص غير صالح:', text);
+        return false;
+    }
+    
+    const lowerText = text.toLowerCase().trim();
+    console.log(`🔍 [ESP8266] فحص النص: "${lowerText}"`);
+    
+    // قائمة كلمات التحية المدعومة
+    const greetingWords = [
+        'مرحبا', 'مرحباً', 'مرحب',
+        'hello', 'hi', 'hey',
+        'salut', 'bonjour',
+        'hola', 'ciao',
+        'أهلا', 'أهلاً', 'أهل',
+        'السلام عليكم', 'سلام'
+    ];
+    
+    // فحص كل كلمة
+    for (const word of greetingWords) {
+        if (lowerText.includes(word)) {
+            console.log(`✅ [ESP8266] تم اكتشاف كلمة: "${word}"`);
+            return true;
+        }
+    }
+    
+    console.log('❌ [ESP8266] لم يتم اكتشاف كلمة تحية');
+    return false;
+}
+
+// ========== تصدير الدوال ==========
+
+module.exports = {
+    sendHelloToESP,
+    pingESP,
+    detectGreeting,
+    sendRequest,  // 🆕 تصدير sendRequest للاستخدام المباشر
+    ESP8266_IP,
+    ESP8266_PORT
+};

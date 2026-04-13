@@ -1,0 +1,153 @@
+.menu-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.menu-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.robot-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.menu-header h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.menu-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+.menu-card:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.card-basics::before {
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+}
+
+.card-math::before {
+    background: linear-gradient(90deg, #FF9800, #FFC107);
+}
+
+.card-assistant::before {
+    background: linear-gradient(90deg, #2196F3, #03A9F4);
+}
+
+.card-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.menu-card h2 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.menu-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-tags span {
+    background: #f0f0f0;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.card-basics .card-tags span {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.card-math .card-tags span {
+    background: #FFF3E0;
+    color: #E65100;
+}
+
+.card-assistant .card-tags span {
+    background: #E3F2FD;
+    color: #1565C0;
+}
+
+.menu-footer {
+    text-align: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+    .menu-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .robot-icon {
+        font-size: 60px;
+    }
+    
+    .menu-card {
+        padding: 20px;
+    }
+    
+    .card-icon {
+        font-size: 40px;
+    }
+}

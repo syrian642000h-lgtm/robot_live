@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأساسيات التعليمية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="basics-styles.css">
+</head>
+<body>
+    <div class="basics-container">
+        <header class="basics-header">
+            <a href="index.html" class="back-btn">← العودة</a>
+            <h1>📚 الأساسيات التعليمية</h1>
+        </header>
+
+        <div class="categories-grid">
+            <div class="category-card" data-category="letters">
+                <div class="category-icon">أ ب ت</div>
+                <h3>الحروف</h3>
+                <p>تعلم الحروف العربية</p>
+            </div>
+
+            <div class="category-card" data-category="numbers">
+                <div class="category-icon">١ ٢ ٣</div>
+                <h3>الأرقام</h3>
+                <p>تعلم الأرقام العربية</p>
+            </div>
+
+            <div class="category-card" data-category="fruits">
+                <div class="category-icon">🍎</div>
+                <h3>الفواكه</h3>
+                <p>تعلم أنواع الفواكه</p>
+            </div>
+
+            <div class="category-card" data-category="animals">
+                <div class="category-icon">🐱</div>
+                <h3>الحيوانات</h3>
+                <p>تعلم أنواع الحيوانات</p>
+            </div>
+
+            <div class="category-card" data-category="colors">
+                <div class="category-icon">🎨</div>
+                <h3>الألوان</h3>
+                <p>تعلم الألوان الأساسية</p>
+            </div>
+        </div>
+
+        <div id="items-container" class="items-container hidden">
+            <div class="items-header">
+                <button id="back-to-categories" class="back-btn">← العودة للأقسام</button>
+                <h2 id="category-title">العنصر</h2>
+            </div>
+            <div id="items-grid" class="items-grid"></div>
+        </div>
+
+        <div id="item-detail" class="item-detail hidden">
+            <div class="detail-content">
+                <button id="back-to-items" class="back-btn">← العودة</button>
+                <div id="detail-card" class="detail-card">
+                    <div id="detail-image" class="detail-image"></div>
+                    <div class="detail-info">
+                        <h2 id="detail-name"></h2>
+                        <button id="play-audio-btn" class="play-audio-btn">
+                            🔊 استمع للنطق
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="basics.js"></script>
+</body>
+</html>

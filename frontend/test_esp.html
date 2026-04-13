@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار ESP8266</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .button-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        .button-secondary {
+            background: #2196F3;
+            color: white;
+        }
+        .button-warning {
+            background: #FF9800;
+            color: white;
+        }
+        .button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .result.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 اختبار ESP8266</h1>
+        
+        <button class="button button-primary" onclick="testInfo()">
+            ℹ️ معلومات ESP8266
+        </button>
+        
+        <button class="button button-secondary" onclick="testPing()">
+            📡 اختبار الاتصال
+        </button>
+        
+        <button class="button button-warning" onclick="triggerLED()">
+            💡 تشغيل LED
+        </button>
+        
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        async function testInfo() {
+            showResult('جاري جلب المعلومات...', 'info');
+            
+            try {
+                const response = await fetch('/api/esp-info');
+                const data = await response.json();
+                
+                showResult(
+                    `<strong>✅ معلومات ESP8266:</strong><br><br>` +
+                    `<strong>IP:</strong> ${data.ip}<br>` +
+                    `<strong>Port:</strong> ${data.port}<br>` +
+                    `<strong>Hello URL:</strong> <a href="${data.hello_url}" target="_blank">${data.hello_url}</a><br>` +
+                    `<strong>Ping URL:</strong> <a href="${data.ping_url}" target="_blank">${data.ping_url}</a>`,
+                    'success'
+                );
+            } catch (error) {
+                showResult(`❌ خطأ: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testPing() {
+            showResult('⏳ جاري اختبار الاتصال...', 'info');
+            
+            try {
+                const response = await fetch('/api/test-esp-v2', { method: 'POST' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult(
+                        `<strong>✅ ESP8266 متصل!</strong><br><br>` +
+                        `<strong>IP:</strong> ${data.ip}<br>` +
+                        `<strong>الرد:</strong><br><pre>${JSON.stringify(data.data, null, 2)}</pre>`,
+                        'success'
+                    );
+                } else {
+                    showResult(
+                        `<strong>❌ ESP8266 غير متصل</strong><br><br>` +
+                        `<strong>IP:</strong> ${data.ip}<br>` +
+                        `<strong>الخطأ:</strong> ${data.error}<br>` +
+                        `<strong>تلميح:</strong> ${data.hint || 'تأكد أن ESP8266 متصل بالشبكة'}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                showResult(`❌ خطأ في الاتصال بالخادم: ${error.message}`, 'error');
+            }
+        }
+        
+        async function triggerLED() {
+            showResult('⏳ جاري إرسال أمر hello...', 'info');
+            
+            try {
+                const response = await fetch('/api/trigger-led');
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult(
+                        `<strong>✅ تم تشغيل LED بنجاح!</strong><br><br>` +
+                        `<strong>الرسالة:</strong> ${data.message}<br>` +
+                        `<strong>الرد من ESP8266:</strong><br><pre>${JSON.stringify(data.data, null, 2)}</pre>`,
+                        'success'
+                    );
+                } else {
+                    showResult(
+                        `<strong>❌ فشل تشغيل LED</strong><br><br>` +
+                        `<strong>الخطأ:</strong> ${data.error}`,
+                        'error'
+                    );
+                }
+            } catch (error) {
+                showResult(`❌ خطأ: ${error.message}`, 'error');
+            }
+        }
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = message;
+            resultDiv.className = `result ${type}`;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>

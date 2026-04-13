@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المساعد الذكي</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant-styles.css">
+</head>
+<body>
+<div class="assistant-container">
+<header class="assistant-header">
+<a href="index.html" class="back-btn">← العودة</a>
+<h1>🎙️ المساعد الذكي</h1>
+</header>
+
+<div id="loading-screen" class="loading-screen">
+<div class="loading-content">
+<div class="loading-spinner"></div>
+<h2 id="loading-title">جاري التهيئة...</h2>
+<p id="loading-message">يرجى الانتظار</p>
+</div>
+</div>
+
+<div id="chat-section" class="chat-section hidden">
+<div class="camera-preview-small-container">
+<video id="camera-live" class="camera-live" autoplay playsinline muted></video>
+<div class="camera-overlay">
+<span id="camera-status">📷 كاميرا نشطة</span>
+</div>
+</div>
+
+<div class="chat-status">
+<div id="statusIndicator" class="status-indicator ready">
+<span class="status-dot"></span>
+<span id="statusText" class="status-text">جاهز</span>
+</div>
+<div id="statusMessage" class="status-message">اضغط وابدأ التحدث</div>
+</div>
+
+<div class="interim-container">
+<div class="interim-label">🎤 ما تقوله الآن:</div>
+<div id="interimTranscript" class="interim-transcript"></div>
+</div>
+
+<div class="assistant-container-box">
+<div class="assistant-label">🤖 رد المساعد:</div>
+<div id="assistantTextDisplay" class="assistant-text"></div>
+</div>
+
+<div id="voice-indicator" class="hidden">
+<span>🎤 جاري الرد...</span>
+<div class="waveform">
+<div class="bar"></div>
+<div class="bar"></div>
+<div class="bar"></div>
+</div>
+</div>
+
+<div class="chat-controls">
+<button id="recordButton" class="record-button">
+<span class="icon">🎤</span>
+<span class="text">اضغط للتحدث</span>
+</button>
+</div>
+
+<div class="transcript-container">
+<h3>💬 محادثة</h3>
+<div id="transcript" class="transcript">
+<div class="transcript-empty">لا توجد رسائل بعد</div>
+</div>
+</div>
+
+<div id="connectionStatus" class="connection-status disconnected">
+<span class="connection-dot"></span>
+<span class="connection-text">غير متصل</span>
+</div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="audio-streamer.js"></script>
+<script src="audio-player.js"></script>
+<script src="speech-transcript.js"></script>
+<script src="assistant.js"></script>
+</body>
+</html>

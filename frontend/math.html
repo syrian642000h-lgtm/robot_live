@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحساب العشوائي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="math-styles.css">
+</head>
+<body>
+    <div class="math-container">
+        <header class="math-header">
+            <a href="index.html" class="back-btn">← العودة</a>
+            <h1>🔢 الحساب العشوائي</h1>
+        </header>
+
+        <div id="difficulty-select" class="difficulty-select">
+            <h2>اختر مستوى الصعوبة</h2>
+            <div class="difficulty-cards">
+                <button class="difficulty-btn easy" data-level="easy">
+                    <span class="diff-icon">⭐</span>
+                    <span class="diff-title">سهل</span>
+                    <span class="diff-desc">جمع وطرح بخانة واحدة</span>
+                </button>
+                
+                <button class="difficulty-btn medium" data-level="medium">
+                    <span class="diff-icon">⭐⭐</span>
+                    <span class="diff-title">متوسط</span>
+                    <span class="diff-desc">جمع وطرح بخانتين، ضرب وقسمة</span>
+                </button>
+                
+                <button class="difficulty-btn hard" data-level="hard">
+                    <span class="diff-icon">⭐⭐⭐</span>
+                    <span class="diff-title">صعب</span>
+                    <span class="diff-desc">عمليات متقدمة بخانات أكثر</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="game-area" class="game-area hidden">
+            <div class="game-header">
+                <button id="change-difficulty" class="back-btn">← تغيير المستوى</button>
+                <div class="score-display">
+                    <span class="score-label">النتيجة:</span>
+                    <span id="score" class="score-value">0</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div id="question" class="question"></div>
+                <div class="answer-section">
+                    <input type="number" id="answer-input" class="answer-input" placeholder="أدخل الإجابة" autocomplete="off">
+                    <button id="submit-answer" class="submit-btn">تحقق ✓</button>
+                </div>
+            </div>
+
+            <div id="feedback" class="feedback hidden">
+                <div id="feedback-icon" class="feedback-icon"></div>
+                <div id="feedback-text" class="feedback-text"></div>
+                <div id="correct-answer" class="correct-answer hidden"></div>
+            </div>
+
+            <button id="next-question" class="next-btn hidden">السؤال التالي →</button>
+        </div>
+
+        <div id="game-over" class="game-over hidden">
+            <div class="game-over-content">
+                <h2>🎉 انتهت اللعبة!</h2>
+                <div class="final-score">
+                    <p>نتيجتك النهائية:</p>
+                    <span id="final-score-value" class="final-score-value">0</span>
+                </div>
+                <div class="game-stats">
+                    <p>الأسئلة الصحيحة: <span id="correct-count">0</span></p>
+                    <p>الأسئلة الخاطئة: <span id="wrong-count">0</span></p>
+                </div>
+                <div class="game-over-buttons">
+                    <button id="play-again" class="play-again-btn">العب مرة أخرى</button>
+                    <a href="index.html" class="back-home-btn">العودة للرئيسية</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast hidden"></div>
+    </div>
+
+    <script src="math.js"></script>
+</body>
+</html>
